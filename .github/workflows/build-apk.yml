@@ -29,19 +29,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Accept Android licenses
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
       - name: Install Android SDK
         run: |
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build NIGHTFALL APK
+        working-directory: NIGHTFALL_V1_0
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NIGHTFALL-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NIGHTFALL_V1_0/app/build/outputs/apk/debug/app-debug.apk
